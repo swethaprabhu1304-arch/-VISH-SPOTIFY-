@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Visualizer - Oorum Blood</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-emerald">
+    <!-- Ambient Reactive Background Glows -->
+    <div class="ambient-glow" id="ambientGlow"></div>
+    <div class="ambient-glow-secondary" id="ambientGlowSecondary"></div>
+
+    <!-- Entrance Overlay to bypass Browser Autoplay Policy -->
+    <div id="entranceOverlay" class="entrance-overlay">
+        <div class="entrance-card">
+            <div class="pulse-ring"></div>
+            <div class="entrance-logo">
+                <i class="fab fa-spotify"></i>
+            </div>
+            <h1>Spotify Visualizer</h1>
+            <p>Experience "Oorum Blood" with state-of-the-art Web Audio API animations.</p>
+            <button id="enterBtn" class="enter-btn">
+                <span>LAUNCH EXPERIENCE</span>
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Layout -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fab fa-spotify spotify-logo"></i>
+                <span class="logo-text">Spotify<span class="logo-sub">VIS</span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="navHome">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" id="navVisualizer">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Visualizer</span>
+                </a>
+                <a href="#" class="nav-item" id="navLibrary">
+                    <i class="fas fa-music"></i>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+
+            <!-- Playlists / Dynamic Song Queue -->
+            <div class="playlist-section">
+                <div class="section-title">
+                    <span>PLAYLIST</span>
+                    <button class="add-track-btn" id="uploadTriggerBtn" title="Upload custom track">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <!-- Invisible file input -->
+                <input type="file" id="audioUploader" accept="audio/*" style="display: none;">
+                
+                <div class="playlist-songs" id="playlistSongs">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="playlist-item active" data-index="0" id="defaultTrack">
+                        <div class="item-img-container">
+                            <img src="album_art.png" alt="Album Cover" class="item-img">
+                            <div class="item-play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="item-details">
+                            <span class="item-title">Oorum Blood</span>
+                            <span class="item-artist">Cloudinary Stream</span>
+                        </div>
+                        <div class="item-wave-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Controls & Adjustments -->
+            <div class="settings-panel">
+                <div class="section-title">VISUAL SETTINGS</div>
+                
+                <div class="setting-item">
+                    <label for="sensitivityRange">Sensitivity</label>
+                    <div class="slider-container">
+                        <input type="range" id="sensitivityRange" min="1" max="10" value="5" class="custom-slider">
+                        <span id="sensitivityValue" class="slider-val">5</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <label for="smoothingRange">Smoothing</label>
+                    <div class="slider-container">
+                        <input type="range" id="smoothingRange" min="50" max="95" value="80" class="custom-slider">
+                        <span id="smoothingValue" class="slider-val">0.8</span>
+                    </div>
+                </div>
+
+                <div class="theme-selector-container">
+                    <span class="theme-label">LAYOUT CONTRAST THEMES</span>
+                    <div class="theme-grid">
+                        <button class="theme-btn active" data-theme="emerald" title="Emerald Cyber (Spotify Dark)">
+                            <span class="dot emerald"></span>
+                        </button>
+                        <button class="theme-btn" data-theme="amethyst" title="Neon Amethyst (Cyberpunk Purple)">
+                            <span class="dot amethyst"></span>
+                        </button>
+                        <button class="theme-btn" data-theme="sunset" title="Sunset Overdrive (Vaporwave)">
+                            <span class="dot sunset"></span>
+                        </button>
+                        <button class="theme-btn" data-theme="aurora" title="Oceanic Aurora (Deep Tech Cyan)">
+                            <span class="dot aurora"></span>
+                        </button>
+                        <button class="theme-btn" data-theme="glacial" title="Glacial Glass (High-Contrast Light)">
+                            <span class="dot glacial"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar with custom search and quick profile -->
+            <header class="main-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="songSearch" placeholder="Search songs, artists...">
+                </div>
+                <div class="header-right">
+                    <button class="premium-badge">WORLD CLASS EDITION</button>
+                    <div class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Developer Guest</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Primary Visualization Canvas Showcase -->
+            <div class="visualizer-wrapper">
+                <div class="visualizer-header">
+                    <div class="visualizer-title-group">
+                        <span class="subtitle">REAL-TIME SOUND ANALYSIS</span>
+                        <h2 class="active-track-name" id="displayTrackTitle">Oorum Blood</h2>
+                    </div>
+                    
+                    <!-- Visualization modes selection -->
+                    <div class="visualizer-tabs">
+                        <button class="vis-tab active" data-mode="circle">
+                            <i class="fas fa-circle-notch"></i>
+                            <span>Radial Pulse</span>
+                        </button>
+                        <button class="vis-tab" data-mode="bars">
+                            <i class="fas fa-bars-staggered"></i>
+                            <span>Neon Bars</span>
+                        </button>
+                        <button class="vis-tab" data-mode="grid">
+                            <i class="fas fa-border-all"></i>
+                            <span>Cyber Grid</span>
+                        </button>
+                        <button class="vis-tab" data-mode="tempest">
+                            <i class="fas fa-wind"></i>
+                            <span>Particle Tempest</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Visualizer Screen -->
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="visualizerCanvas"></canvas>
+                    
+                    <!-- Ambient Track Details Floating glass card -->
+                    <div class="floating-card" id="floatingCard">
+                        <div class="floating-art-wrapper">
+                            <img src="album_art.png" alt="Vinyl Album Art" class="floating-album-art" id="spinningVinyl">
+                            <div class="vinyl-center"></div>
+                        </div>
+                        <div class="floating-info">
+                            <h3 id="cardTrackTitle">Oorum Blood</h3>
+                            <p id="cardTrackArtist">Cloudinary Stream</p>
+                        </div>
+                        <div class="pulse-indicator" id="pulseIndicator"></div>
+                    </div>
+
+                    <!-- Fullscreen / Interaction button overlays -->
+                    <div class="canvas-controls">
+                        <button class="canvas-icon-btn" id="fullscreenBtn" title="Fullscreen Visualizer">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Lyrics or High Contrast beat overlay -->
+            <div class="lyrics-card">
+                <div class="lyrics-header">
+                    <h3><i class="fas fa-quote-left text-glow"></i> DYNAMIC METADATA / LYRICS CONTROLLER</h3>
+                    <span class="active-lyric-time" id="lyricTime">00:00</span>
+                </div>
+                <div class="lyrics-body" id="lyricsBody">
+                    <p class="lyric-line active" data-time="0">Press PLAY to unlock the visual spectrum.</p>
+                    <p class="lyric-line" data-time="5">Analyzing sub-bass frequencies at 20Hz - 250Hz.</p>
+                    <p class="lyric-line" data-time="15">Processing dynamic canvas variables based on fast Fourier transform (FFT).</p>
+                    <p class="lyric-line" data-time="25">"Oorum Blood" delivers an exceptional electronic acoustic atmosphere.</p>
+                    <p class="lyric-line" data-time="45">Visual themes adapt dynamically. Change color schemes in the sidebar.</p>
+                    <p class="lyric-line" data-time="65">Upload any custom music file via the library '+' button to analyze custom waveforms.</p>
+                    <p class="lyric-line" data-time="90">High frequency sparks (mids and trebles) power visual particle storms.</p>
+                    <p class="lyric-line" data-time="120">Experience the world-class contrast of layouts and responsive canvas rendering.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sleek Player Footer Bar (Spotify Layout Style) -->
+    <footer class="player-bar">
+        <!-- Left: Song details -->
+        <div class="player-left">
+            <img src="album_art.png" alt="Current Album" class="player-album-art" id="footerAlbumArt">
+            <div class="player-track-info">
+                <div class="scroll-wrapper">
+                    <span class="player-track-title" id="footerTrackTitle">Oorum Blood</span>
+                </div>
+                <span class="player-track-artist" id="footerTrackArtist">Cloudinary Stream</span>
+            </div>
+            <button class="player-heart-btn" id="likeBtn" title="Save to Liked Songs">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Center: Playback playback controls -->
+        <div class="player-center">
+            <div class="playback-buttons">
+                <button class="control-btn" id="shuffleBtn" title="Shuffle (Visual Mode Loop)">
+                    <i class="fas fa-random"></i>
+                </button>
+                <button class="control-btn" id="prevBtn" title="Previous Track">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-btn" id="playPauseBtn" title="Play">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" title="Next Track">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="control-btn" id="repeatBtn" title="Repeat Track">
+                    <i class="fas fa-redo-alt"></i>
+                </button>
+            </div>
+            
+            <div class="progress-bar-container">
+                <span class="time-stamp" id="currentTime">0:00</span>
+                <div class="progress-bar-wrapper" id="progressWrapper">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                    <div class="progress-bar-handle" id="progressHandle"></div>
+                </div>
+                <span class="time-stamp" id="totalDuration">0:00</span>
+            </div>
+        </div>
+
+        <!-- Right: Extra widgets like volume -->
+        <div class="player-right">
+            <button class="player-icon-btn" id="queueBtn" title="Queue">
+                <i class="fas fa-list-ol"></i>
+            </button>
+            <button class="player-icon-btn" id="deviceBtn" title="Visualizer Options">
+                <i class="fas fa-sliders-h"></i>
+            </button>
+            
+            <div class="volume-container">
+                <button class="player-icon-btn" id="volumeBtn" title="Mute/Unmute">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="volume-slider-wrapper" id="volumeSliderWrapper">
+                    <div class="volume-slider-fill" id="volumeSliderFill" style="width: 70%;"></div>
+                    <div class="volume-slider-handle" id="volumeSliderHandle" style="left: 70%;"></div>
+                </div>
+            </div>
+            
+            <button class="player-icon-btn" id="footerFullscreenBtn" title="Fullscreen">
+                <i class="fas fa-compress-arrows-alt"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="mainAudio" src="https://res.cloudinary.com/dxogmx0lt/video/upload/v1779251276/Oorum_Blood_damypn.mp3" crossorigin="anonymous"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
